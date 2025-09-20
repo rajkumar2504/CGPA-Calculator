@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anna University CGPA Calculator</title>
+    <meta name="description" content="Calculate your GPA and CGPA based on Anna University grading system with dark/light theme support">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1>CGPA Calculator</h1>
+                <p>Grading System</p> 
+            </div>
+            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                <span class="theme-icon">🌙</span>
+            </button>
+        </header>
+
+        <div class="calculator-section">
+            <!-- Grading System Reference -->
+            <div class="grading-system">
+                <h3>Grading System</h3>
+                <div class="grade-table">
+                    <div class="grade-row header">
+                        <span>Grade</span>
+                        <span>Grade Points</span>
+                    </div>
+                    <div class="grade-row">
+                        <span>O</span>
+                        <span>10</span>
+                    </div>
+                    <div class="grade-row">
+                        <span>A+</span>
+                        <span>9</span>
+                    </div>
+                    <div class="grade-row">
+                        <span>A</span>
+                        <span>8</span>
+                    </div>
+                    <div class="grade-row">
+                        <span>B+</span>
+                        <span>7</span>
+                    </div>
+                    <div class="grade-row">
+                        <span>B</span>
+                        <span>6</span>
+                    </div>
+                    <div class="grade-row">
+                        <span>C</span>
+                        <span>5</span>
+                    </div>
+                    <div class="grade-row">
+                        <span>RA/SA/W</span>
+                        <span>0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calculation Type Selection -->
+            <div class="semester-section">
+                <h3>Select Calculation Type</h3>
+                <div class="calculation-type">
+                    <label>
+                        <input type="radio" name="calcType" value="gpa" checked>
+                        <span>Single Semester GPA</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="calcType" value="cgpa">
+                        <span>Overall CGPA</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- GPA Calculator -->
+            <div id="gpa-calculator" class="calculator-content active">
+                <h3>Single Semester GPA Calculator</h3>
+                <div class="semester-input">
+                    <label for="semester-name">Semester:</label>
+                    <input type="text" id="semester-name" placeholder="e.g., Semester 1">
+                </div>
+                
+                <div class="subjects-container">
+                    <div class="subjects-header">
+                        <h4>Add Courses</h4>
+                        <div class="control-buttons">
+                            <button type="button" id="add-subject" class="btn-primary">Add Course</button>
+                            <button type="button" id="clear-subjects" class="btn-secondary">Clear All</button>
+                        </div>
+                    </div>
+                    <div id="subjects-list">
+                        <div class="subject-row">
+                            <select class="course-type">
+                                <option value="theory">Theory (3 credits)</option>
+                                <option value="Mini Project">Mini Project (1 credit)</option>
+                                <option value="practical">practical (4 credits)</option>
+                                <option value="project">Project (6 credits)</option>
+                                <option value="manual">Manual Credit Entry</option>
+                            </select>
+                            <input type="number" placeholder="Credits" class="credits" min="1" max="10" step="1" value="3">
+                            <select class="grade">
+                                <option value="">Select Grade</option>
+                                <option value="10">O (10)</option>
+                                <option value="9">A+ (9)</option>
+                                <option value="8">A (8)</option>
+                                <option value="7">B+ (7)</option>
+                                <option value="6">B (6)</option>
+                                <option value="5">C (5)</option>
+                                <option value="0">RA (0)</option>
+                                <option value="0">SA (0)</option>
+                                <option value="0">W (0)</option>
+                            </select>
+                            <button type="button" class="remove-subject">×</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="calculate-section">
+                    <button type="button" id="calculate-gpa" class="btn-calculate">Calculate GPA</button>
+                </div>
+                
+                <div id="gpa-result" class="result-section">
+                    <h4>GPA Results</h4>
+                    <div class="result-item main">
+                        <span>GPA:</span>
+                        <span id="gpa-value">0.00</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Total Credits:</span>
+                        <span id="gpa-total-credits">0</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Grade Points Earned:</span>
+                        <span id="gpa-grade-points">0.00</span>
+                    </div>
+                    <div class="performance-indicator">
+                        <div class="performance-text" id="gpa-performance">Performance Analysis</div>
+                    </div>
+                    <div class="grade-distribution" id="gpa-grade-distribution">
+                        <!-- Grade distribution will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- CGPA Calculator -->
+            <div id="cgpa-calculator" class="calculator-content">
+                <h3>Overall CGPA Calculator</h3>
+                <div class="semesters-container">
+                    <div class="semesters-header">
+                        <h4>Add Semesters</h4>
+                        <div class="control-buttons">
+                            <button type="button" id="add-semester" class="btn-primary">Add Semester</button>
+                            <button type="button" id="clear-semesters" class="btn-secondary">Clear All</button>
+                        </div>
+                    </div>
+                    <div id="semesters-list">
+                        <div class="semester-row">
+                            <input type="text" placeholder="Semester Name (e.g., Sem 1)" class="semester-name-input">
+                            <input type="number" placeholder="GPA" class="semester-gpa" min="0" max="10" step="0.01">
+                            <input type="number" placeholder="Credits" class="semester-credits" min="1" max="50" step="1">
+                            <button type="button" class="remove-semester">×</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="calculate-section">
+                    <button type="button" id="calculate-cgpa" class="btn-calculate">Calculate CGPA</button>
+                </div>
+                
+                <div id="cgpa-result" class="result-section">
+                    <h4>CGPA Results</h4>
+                    <div class="result-item main">
+                        <span>CGPA:</span>
+                        <span id="cgpa-value">0.00</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Total Credits:</span>
+                        <span id="cgpa-total-credits">0</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Total Grade Points:</span>
+                        <span id="cgpa-total-points">0.00</span>
+                    </div>
+                    <div class="performance-indicator">
+                        <div class="performance-text" id="cgpa-performance">Performance Analysis</div>
+                    </div>
+                    <div class="semester-summary" id="semester-summary">
+                        <!-- Semester summary will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2025 CGPA Calculator. Built for students by students.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
